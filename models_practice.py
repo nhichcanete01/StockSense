@@ -44,6 +44,11 @@ class Product:
         }
 
 
+def get_low_stock(product_list):
+    """Return only the products that need reordering (list comprehension)."""
+    return [p for p in product_list if p.is_low_stock()]
+
+
 if __name__ == "__main__":
     products = [
         Product("Instant Noodles", "Food", 50, 10, 12.50),
@@ -68,3 +73,16 @@ if __name__ == "__main__":
         noodles.stock_out(100)
     except ValueError as error:
         print(f"Invalid stock-out blocked: {error}")
+
+    print()
+    print("=== Stock-In Test ===")
+    water = products[1]
+    print(f"Before: {water}")
+    water.stock_in(20)
+    print(f"After:  {water}")
+
+    print()
+    print("=== Low Stock Report ===")
+    products[1].stock_out(20)  # bring water back below reorder level
+    for p in get_low_stock(products):
+        print(f"Reorder needed: {p.name} (qty {p.quantity}, reorder at {p.reorder_level})")
