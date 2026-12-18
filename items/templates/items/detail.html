@@ -1,0 +1,9 @@
+{% extends "items/base.html" %}
+
+{% block title %}Item {{ item_id }} | StockSense{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Inventory item</p>
+<h1>Item number {{ item_id }}</h1>
+<p>This page shows the item selected from the URL parameter.</p>
+{% endblock %}

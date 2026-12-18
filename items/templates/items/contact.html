@@ -1,0 +1,13 @@
+{% extends "items/base.html" %}
+
+{% block title %}Contact | StockSense{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Group members</p>
+<h1>Contact StockSense</h1>
+<ul>
+    {% for name, email in members %}
+    <li><strong>{{ name }}</strong> - <a href="mailto:{{ email }}">{{ email }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}
